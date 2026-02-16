@@ -132,9 +132,9 @@ resource "aws_instance" "p3_server" {
 
               
 
-              # Run stress test for 10 minutes (600 seconds)
+              # Run stress test for 10 seconds 
 
-              stress-ng --cpu 1 --cpu-load 100 --timeout 600
+              stress-ng --cpu 1 --cpu-load 100 --timeout 10
 
               EOF
 
@@ -186,7 +186,7 @@ resource "aws_cloudwatch_metric_alarm" "p3_alarm" {
 
 # 6. Output
 
-output "project4_instance_id" {
+output "p3_instance_id" {
 
   value = aws_instance.p3_server.id
 
